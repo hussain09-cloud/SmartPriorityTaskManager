@@ -52,7 +52,12 @@ set(APP_SOURCES
     src/UrgencyBoardWidgets.cpp
     src/MainWindow.h
     src/MainWindow.cpp
+    resources/resources.qrc
 )
+
+if(WIN32)
+    list(APPEND APP_SOURCES resources/app_icon.rc)
+endif()
 
 add_executable(SmartPriorityTaskManager ${APP_SOURCES})
 target_link_libraries(SmartPriorityTaskManager PRIVATE sptm_core Qt6::Gui Qt6::Widgets)

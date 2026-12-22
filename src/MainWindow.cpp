@@ -170,10 +170,16 @@ QWidget* MainWindow::buildSidebar() {
     // Brand header
     auto* brandRow = new QHBoxLayout();
     brandRow->setSpacing(10);
-    auto* logo = new QLabel(QStringLiteral("SP"), sidebar);
+    auto* logo = new QLabel(sidebar);
     logo->setAlignment(Qt::AlignCenter);
-    logo->setFixedSize(36, 36);
+    logo->setFixedSize(38, 38);
     logo->setObjectName(QStringLiteral("BrandLogo"));
+    const QPixmap iconPix(QStringLiteral(":/icons/app_icon.png"));
+    if (!iconPix.isNull()) {
+        logo->setPixmap(iconPix.scaled(38, 38, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+    } else {
+        logo->setText(QStringLiteral("SP"));
+    }
     brandRow->addWidget(logo);
 
     auto* brandText = new QVBoxLayout();
@@ -656,9 +662,13 @@ void MainWindow::applyTheme() {
     qApp->setStyleSheet(Theme::styleSheet(m_theme));
 
     if (auto* logo = findChild<QLabel*>(QStringLiteral("BrandLogo"))) {
-        logo->setStyleSheet(
-            QStringLiteral("background-color: %1; color: %2; border-radius: 9px; font-weight: 800; font-size: 14px;")
-                .arg(p.accent.name(), p.accentText.name()));
+        if (logo->pixmap().isNull()) {
+            logo->setStyleSheet(
+                QStringLiteral("background-color: %1; color: %2; border-radius: 9px; font-weight: 800; font-size: 14px;")
+                    .arg(p.accent.name(), p.accentText.name()));
+        } else {
+            logo->setStyleSheet(QStringLiteral("background: transparent; border: none;"));
+        }
     }
     if (m_themeBtn) {
         m_themeBtn->setText(m_theme == ThemeMode::Dark ? QStringLiteral("Light") : QStringLiteral("Dark"));

@@ -4,6 +4,7 @@
 #include <QApplication>
 #include <QCommandLineParser>
 #include <QFile>
+#include <QIcon>
 #include <QStyleFactory>
 
 int main(int argc, char* argv[]) {
@@ -11,6 +12,7 @@ int main(int argc, char* argv[]) {
     app.setApplicationName(QStringLiteral("SmartPriorityTaskManager"));
     app.setApplicationVersion(QStringLiteral("1.0.0"));
     app.setOrganizationName(QStringLiteral("SEProject"));
+    app.setWindowIcon(QIcon(QStringLiteral(":/icons/app_icon.png")));
 
     // Fusion provides consistent cross-platform styling for our QSS Light/Dark themes
     if (QStyleFactory::keys().contains(QStringLiteral("Fusion"))) {

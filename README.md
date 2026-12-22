@@ -139,6 +139,14 @@ ctest --test-dir build --output-on-failure
 ./build/SmartPriorityTaskManager
 ```
 
+### Option 3: Install as a Standalone Windows App (Start Menu & Search Bar)
+After building once in Qt Creator (so `SmartPriorityTaskManager.exe` exists), simply double-click **`install_windows_app.bat`** in the project folder. It will:
+1. Bundle all required Qt 6 DLLs automatically using `windeployqt.exe`.
+2. Install the standalone app into `%LOCALAPPDATA%\Programs\SmartPriorityTaskManager\`.
+3. Create **Start Menu** and **Desktop** shortcuts with the custom app icon (`resources/app_icon.ico`).
+
+Then just press the **Windows key**, type **`Smart Priority Task Manager`**, and hit **Enter** — no Qt Creator needed! *(Run `uninstall_windows_app.bat` anytime to remove the shortcuts while keeping your saved tasks safe.)*
+
 ### Optional CLI Flags
 ```bash
 ./build/SmartPriorityTaskManager --theme dark --tab 1 --data data/sample_tasks.json
