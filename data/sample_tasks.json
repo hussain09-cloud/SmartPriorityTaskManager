@@ -1,0 +1,253 @@
+{
+  "version": 1,
+  "app": "SmartPriorityTaskManager",
+  "savedAt": "2026-12-22T12:00:00",
+  "weights": {
+    "baseMultiplier": 10,
+    "overdueBaseBoost": 40,
+    "overduePerDayPenalty": 3,
+    "maxOverduePenalty": 30,
+    "dueTodayBoost": 32,
+    "dueSoon3DaysBoost": 20,
+    "dueWithin7DaysBoost": 10,
+    "dueWithin14DaysBoost": 4,
+    "enableQuickWinBonus": true,
+    "quickWinBonusPoints": 5
+  },
+  "tasks": [
+    {
+      "id": "sample-1",
+      "title": "Fix sorting bug in DSA Lab 7",
+      "notes": "Edge case when vector contains duplicate smart scores; verify tie-breaker uses dueDate ascending.",
+      "category": "Assignment",
+      "tags": [
+        "DSA",
+        "C++"
+      ],
+      "userPriority": 5,
+      "dueDate": "2026-12-20",
+      "completed": false,
+      "estimatedMinutes": 60,
+      "createdAt": "2026-12-14T10:00:00",
+      "completedAt": "",
+      "recurrence": "none"
+    },
+    {
+      "id": "sample-2",
+      "title": "Submit Database ER Diagram PDF",
+      "notes": "Export normalized 3NF schema from draw.io and double-check foreign key cardinality labels.",
+      "category": "Assignment",
+      "tags": [
+        "DBMS",
+        "Submission"
+      ],
+      "userPriority": 4,
+      "dueDate": "2026-12-21",
+      "completed": false,
+      "estimatedMinutes": 35,
+      "createdAt": "2026-12-15T14:30:00",
+      "completedAt": "",
+      "recurrence": "none"
+    },
+    {
+      "id": "sample-3",
+      "title": "Finalize Smart Priority Qt UI Demo",
+      "notes": "Verify live search, dark mode stylesheet, and Algorithm Inspector metrics before viva presentation.",
+      "category": "Project",
+      "tags": [
+        "Qt",
+        "SE-Project"
+      ],
+      "userPriority": 5,
+      "dueDate": "2026-12-22",
+      "completed": false,
+      "estimatedMinutes": 90,
+      "createdAt": "2026-12-16T09:15:00",
+      "completedAt": "",
+      "recurrence": "none"
+    },
+    {
+      "id": "sample-4",
+      "title": "Email supervisor project progress log",
+      "notes": "Send concise summary covering Phase 3 core logic completion and upcoming testing schedule.",
+      "category": "Work",
+      "tags": [
+        "Quick",
+        "Email"
+      ],
+      "userPriority": 3,
+      "dueDate": "2026-12-22",
+      "completed": false,
+      "estimatedMinutes": 15,
+      "createdAt": "2026-12-17T11:00:00",
+      "completedAt": "",
+      "recurrence": "weekly"
+    },
+    {
+      "id": "sample-5",
+      "title": "Revise Graph Traversal (BFS & DFS)",
+      "notes": "Practice adjacency list implementations and trace time complexity O(V + E) for quiz.",
+      "category": "Study",
+      "tags": [
+        "DSA",
+        "Quiz"
+      ],
+      "userPriority": 4,
+      "dueDate": "2026-12-23",
+      "completed": false,
+      "estimatedMinutes": 75,
+      "createdAt": "2026-12-17T16:40:00",
+      "completedAt": "",
+      "recurrence": "none"
+    },
+    {
+      "id": "sample-6",
+      "title": "Write unit tests for JSON save/load",
+      "notes": "Test malformed JSON handling, empty task list, and priority weight serialization.",
+      "category": "Project",
+      "tags": [
+        "Testing",
+        "C++"
+      ],
+      "userPriority": 4,
+      "dueDate": "2026-12-24",
+      "completed": false,
+      "estimatedMinutes": 45,
+      "createdAt": "2026-12-18T10:20:00",
+      "completedAt": "",
+      "recurrence": "none"
+    },
+    {
+      "id": "sample-7",
+      "title": "Update GitHub README with screenshots",
+      "notes": "Include build instructions for Qt Creator and CMake, plus DSA complexity comparison table.",
+      "category": "Project",
+      "tags": [
+        "Docs",
+        "GitHub"
+      ],
+      "userPriority": 3,
+      "dueDate": "2026-12-25",
+      "completed": false,
+      "estimatedMinutes": 25,
+      "createdAt": "2026-12-19T12:00:00",
+      "completedAt": "",
+      "recurrence": "weekly"
+    },
+    {
+      "id": "sample-8",
+      "title": "Prepare Operating Systems lecture notes",
+      "notes": "Summarize CPU scheduling algorithms: FCFS, SJF, Round Robin, and Priority Scheduling.",
+      "category": "Study",
+      "tags": [
+        "OS",
+        "Notes"
+      ],
+      "userPriority": 3,
+      "dueDate": "2026-12-27",
+      "completed": false,
+      "estimatedMinutes": 60,
+      "createdAt": "2026-12-19T17:10:00",
+      "completedAt": "",
+      "recurrence": "none"
+    },
+    {
+      "id": "sample-9",
+      "title": "Buy notebook and whiteboard markers",
+      "notes": "Needed for tracing pointer and linked-list dry runs during exam prep.",
+      "category": "Personal",
+      "tags": [
+        "Errand"
+      ],
+      "userPriority": 2,
+      "dueDate": "2026-12-26",
+      "completed": false,
+      "estimatedMinutes": 20,
+      "createdAt": "2026-12-20T09:00:00",
+      "completedAt": "",
+      "recurrence": "none"
+    },
+    {
+      "id": "sample-10",
+      "title": "Evening 5km jog & stretch",
+      "notes": "Keep energy high during project week.",
+      "category": "Health",
+      "tags": [
+        "Fitness"
+      ],
+      "userPriority": 2,
+      "dueDate": "2026-12-23",
+      "completed": false,
+      "estimatedMinutes": 35,
+      "createdAt": "2026-12-20T18:00:00",
+      "completedAt": "",
+      "recurrence": "daily"
+    },
+    {
+      "id": "sample-11",
+      "title": "Archive semester 2 lecture slides",
+      "notes": "Organize OOP and Discrete Structures folders into Google Drive backup.",
+      "category": "Personal",
+      "tags": [
+        "Cleanup"
+      ],
+      "userPriority": 1,
+      "dueDate": "2027-01-01",
+      "completed": false,
+      "estimatedMinutes": 40,
+      "createdAt": "2026-12-18T19:00:00",
+      "completedAt": "",
+      "recurrence": "monthly"
+    },
+    {
+      "id": "sample-12",
+      "title": "Draft software architecture class diagram",
+      "notes": "Completed Task, PriorityEngine, TaskManager, and MainWindow UML relationships.",
+      "category": "Project",
+      "tags": [
+        "UML",
+        "SE-Project"
+      ],
+      "userPriority": 4,
+      "dueDate": "2026-12-21",
+      "completed": true,
+      "estimatedMinutes": 50,
+      "createdAt": "2026-12-15T12:00:00",
+      "completedAt": "2026-12-21T16:30:00",
+      "recurrence": "none"
+    },
+    {
+      "id": "sample-13",
+      "title": "Install Qt 6 & configure CMake kit",
+      "notes": "Verified compiler, debugger, and minimal Widgets build run cleanly.",
+      "category": "Project",
+      "tags": [
+        "Setup",
+        "Qt"
+      ],
+      "userPriority": 3,
+      "dueDate": "2026-12-19",
+      "completed": true,
+      "estimatedMinutes": 30,
+      "createdAt": "2026-12-14T15:00:00",
+      "completedAt": "2026-12-18T20:00:00",
+      "recurrence": "none"
+    },
+    {
+      "id": "sample-14",
+      "title": "Submit Linear Algebra problem set 4",
+      "notes": "Eigenvalues and diagonalization proofs checked and uploaded.",
+      "category": "Assignment",
+      "tags": [
+        "Math"
+      ],
+      "userPriority": 3,
+      "dueDate": "2026-12-20",
+      "completed": true,
+      "estimatedMinutes": 60,
+      "createdAt": "2026-12-14T08:00:00",
+      "completedAt": "2026-12-19T21:15:00",
+      "recurrence": "none"
+    }
+  ]
+}

@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Final Project Report — Smart Priority Task Manager</title>
+<style>
+  @page {
+    size: A4;
+    margin: 14mm 15mm 14mm 15mm;
+    @bottom-left {
+      content: "Smart Priority Task Manager — C++17 & Qt 6";
+      font-size: 8.2pt;
+      color: #64748b;
+    }
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      font-size: 8.2pt;
+      color: #64748b;
+    }
+  }
+  @page :first {
+    margin: 0;
+    @bottom-left { content: none; }
+    @bottom-right { content: none; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Liberation Sans", "DejaVu Sans", "Segoe UI", Arial, sans-serif;
+    color: #0f172a;
+    font-size: 9.2pt;
+    line-height: 1.44;
+    margin: 0;
+    background: #ffffff;
+  }
+  .cover {
+    height: 297mm;
+    width: 210mm;
+    padding: 34mm 24mm 24mm 24mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: linear-gradient(160deg, #0f172a 0%, #134e4a 100%);
+    color: #ffffff;
+    page-break-after: always;
+  }
+  .cover-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(20, 184, 166, 0.22);
+    border: 1px solid rgba(45, 212, 191, 0.55);
+    color: #99f6e4;
+    font-size: 9.5pt;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .cover h1 {
+    font-size: 30pt;
+    line-height: 1.12;
+    margin: 18px 0 12px 0;
+    letter-spacing: -0.02em;
+  }
+  .cover .subtitle {
+    font-size: 13.5pt;
+    color: #cbd5e1;
+    max-width: 145mm;
+    line-height: 1.45;
+  }
+  .cover-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 24px 0 8px 0;
+  }
+  .cover-stat {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .cover-stat .val { font-size: 16pt; font-weight: 800; color: #5eead4; }
+  .cover-stat .lbl { font-size: 8.5pt; color: #cbd5e1; margin-top: 2px; }
+  .cover-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+    padding-top: 14px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 9.5pt;
+    color: #e2e8f0;
+  }
+  h2 {
+    font-size: 13.2pt;
+    color: #0f766e;
+    border-bottom: 2px solid #ccfbf1;
+    padding-bottom: 4px;
+    margin: 13px 0 7px 0;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 10.2pt;
+    color: #0f172a;
+    margin: 10px 0 4px 0;
+    page-break-after: avoid;
+  }
+  p { margin: 0 0 6px 0; }
+  ul { margin: 3px 0 8px 18px; padding: 0; }
+  li { margin-bottom: 2.5px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6px 0 10px 0;
+    font-size: 8.4pt;
+    page-break-inside: avoid;
+  }
+  th {
+    background: #f1f5f9;
+    color: #0f172a;
+    text-align: left;
+    padding: 5px 8px;
+    border: 1px solid #cbd5e1;
+    font-weight: 700;
+  }
+  td {
+    padding: 4.5px 8px;
+    border: 1px solid #e2e8f0;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #f8fafc; }
+  code {
+    font-family: "DejaVu Sans Mono", monospace;
+    font-size: 8pt;
+    background: #f1f5f9;
+    padding: 1px 4px;
+    border-radius: 3px;
+    color: #0f766e;
+  }
+  .formula-box {
+    background: #f0fdfa;
+    border: 1px solid #99f6e4;
+    border-left: 4px solid #0f766e;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-family: "DejaVu Sans Mono", monospace;
+    font-size: 8.5pt;
+    margin: 7px 0 9px 0;
+    color: #134e4a;
+    page-break-inside: avoid;
+  }
+  .callout {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin: 7px 0 9px 0;
+    page-break-inside: avoid;
+  }
+  .shot-wrap {
+    margin: 6px 0 10px 0;
+    page-break-inside: avoid;
+    text-align: center;
+  }
+  .shot-wrap img {
+    width: 100%;
+    max-height: 102mm;
+    object-fit: contain;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+  }
+  .caption {
+    font-size: 8.5pt;
+    color: #475569;
+    margin-top: 5px;
+    font-style: italic;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    border-bottom: 1px dotted #cbd5e1;
+    font-size: 9.8pt;
+  }
+  .pill {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 7.8pt;
+    font-weight: 700;
+    background: #dcfce7;
+    color: #15803d;
+  }
+  .page-break { page-break-before: always; }
+</style>
+</head>
+<body>
+
+  <!-- COVER PAGE -->
+  <section class="cover">
+    <div>
+      <span class="cover-badge">Final Software Engineering Project Report</span>
+      <h1>Smart Priority<br/>Task Manager</h1>
+      <p class="subtitle">
+        A cross-platform C++17 &amp; Qt 6 desktop application demonstrating practical Data Structures &amp; Algorithms with an intelligent deadline-aware priority engine, drag-and-drop Kanban board, recurring tasks, live analytics, and atomic JSON persistence.
+      </p>
+      <div class="cover-stats">
+        <div class="cover-stat"><div class="val">C++17</div><div class="lbl">Qt 6 Widgets GUI</div></div>
+        <div class="cover-stat"><div class="val">5 DSA</div><div class="lbl">Core Structures &amp; Algos</div></div>
+        <div class="cover-stat"><div class="val">38 / 38</div><div class="lbl">Unit Assertions Passed</div></div>
+        <div class="cover-stat"><div class="val">v1.0</div><div class="lbl">GitHub &amp; Portfolio Ready</div></div>
+      </div>
+    </div>
+
+    <div>
+      <div style="background: rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); border-radius:10px; padding:16px 18px; margin-bottom:24px;">
+        <div style="font-size:8.5pt; text-transform:uppercase; letter-spacing:0.08em; color:#5eead4; font-weight:700; margin-bottom:6px;">Key Highlights Delivered Beyond Proposal</div>
+        <div style="font-size:9.6pt; color:#e2e8f0; line-height:1.55;">
+          • Configurable Smart Priority Engine with live score breakdown &amp; Quick-Win Bonus<br/>
+          • Recurring Tasks (Daily / Weekly / Monthly) with automatic next-occurrence scheduling<br/>
+          • 5-Column Drag-and-Drop Urgency Board &amp; Quick-Add Bar for rapid task entry<br/>
+          • Custom QPainter Analytics Charts, Pomodoro Focus Timer, Light/Dark QSS Themes &amp; Undo/Redo Stacks
+        </div>
+      </div>
+      <div class="cover-footer">
+        <div><strong>Course:</strong> Software Engineering Project — Third Semester<br/><strong>Language &amp; Toolkit:</strong> C++17, Qt 6.4.2, CMake 3.16+</div>
+        <div style="text-align:right;"><strong>Document:</strong> Final Project Report<br/><strong>Date:</strong> December 22, 2026</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TABLE OF CONTENTS & EXECUTIVE SUMMARY -->
+  <h2>Executive Summary &amp; Table of Contents</h2>
+  <p>
+    Traditional to-do lists treat every task with equal visual weight, causing urgent academic assignments and approaching project deadlines to get buried beneath low-impact items. The <strong>Smart Priority Task Manager</strong> solves this real-world problem by combining user-defined importance (<code>1–5</code>) with an automated, rule-based urgency scoring engine that dynamically escalates tasks as deadlines approach or become overdue.
+  </p>
+  <p>
+    Implemented cleanly in <strong>C++17</strong> and <strong>Qt 6 (Widgets)</strong>, the application strictly separates core business logic (<code>sptm_core</code> static library) from the graphical interface. Every major algorithmic concept required in the project proposal—<code>std::sort</code> with a custom comparator, rule-based priority scoring, linear search, and <code>std::vector</code> dynamic arrays—is directly observable inside the running application via the built-in <strong>DSA Lab &amp; Algorithm Inspector</strong>, and verified by an automated suite of <strong>38 unit test assertions</strong> running via <code>ctest</code>.
+  </p>
+
+  <div style="margin-top:14px;">
+    <div class="toc-item"><span><strong>1.</strong> Introduction &amp; Problem Statement</span><span>Section 1</span></div>
+    <div class="toc-item"><span><strong>2.</strong> Project Objectives &amp; Scope Completion</span><span>Section 2</span></div>
+    <div class="toc-item"><span><strong>3.</strong> Implemented Features (Core + Enhancements)</span><span>Section 3</span></div>
+    <div class="toc-item"><span><strong>4.</strong> Smart Priority Scoring Algorithm &amp; Worked Example</span><span>Section 4</span></div>
+    <div class="toc-item"><span><strong>5.</strong> Algorithms, Data Structures &amp; Complexity Analysis</span><span>Section 5</span></div>
+    <div class="toc-item"><span><strong>6.</strong> System Architecture &amp; Module Design</span><span>Section 6</span></div>
+    <div class="toc-item"><span><strong>7.</strong> Graphical User Interface Showcase (Real Qt 6 Screenshots)</span><span>Section 7</span></div>
+    <div class="toc-item"><span><strong>8.</strong> Testing, Verification &amp; Quality Assurance</span><span>Section 8</span></div>
+    <div class="toc-item"><span><strong>9.</strong> Project Phases, Build Guide &amp; Repository Structure</span><span>Section 9</span></div>
+    <div class="toc-item"><span><strong>10.</strong> Limitations, Future Work &amp; Conclusion</span><span>Section 10</span></div>
+  </div>
+
+  <!-- SECTION 1 -->
+  <h2>1. Introduction &amp; Problem Statement</h2>
+  <p>
+    Students and professionals juggle overlapping deadlines across coursework, labs, software projects, meetings, and personal routines. Standard checklist apps simply append items in insertion order, forcing users to mentally re-rank dozens of entries every day.
+  </p>
+  <p>
+    <strong>Problem Statement:</strong> Existing simple to-do tools do not automatically highlight tasks with approaching or overdue deadlines, leading to missed submissions and inefficient time management. There is a need for a lightweight, offline-first desktop application that fuses user-defined priority with automatic deadline urgency calculation while demonstrating practical Data Structures and Algorithms (DSA) concepts.
+  </p>
+
+  <!-- SECTION 2 -->
+  <h2>2. Project Objectives &amp; Scope Completion</h2>
+  <table>
+    <thead>
+      <tr><th style="width:36%;">Proposal Objective</th><th style="width:48%;">Delivered Implementation</th><th style="width:16%;">Status</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Complete C++ &amp; Qt desktop GUI</td><td>Cross-platform C++17 + Qt 6 Widgets app with Light &amp; Dark QSS themes</td><td><span class="pill">Completed</span></td></tr>
+      <tr><td>Smart priority boosting due soon/overdue</td><td>Configurable <code>PriorityEngine</code> with overdue escalation &amp; Quick-Win bonus</td><td><span class="pill">Completed</span></td></tr>
+      <tr><td>Add, complete, delete, search, categorize</td><td>Full CRUD, Quick-Add bar, live linear search, tags, categories, duplicate</td><td><span class="pill">Completed</span></td></tr>
+      <tr><td>Persistent storage (JSON)</td><td>Atomic JSON auto-save/load via <code>QSaveFile</code> + Import/Export JSON &amp; CSV</td><td><span class="pill">Completed</span></td></tr>
+      <tr><td>Practical DSA demonstration</td><td><code>std::vector</code>, <code>std::sort</code>, linear search, <code>std::stack</code> undo/redo + live DSA Lab</td><td><span class="pill">Completed</span></td></tr>
+      <tr><td>Beyond-scope bonus features</td><td>Recurring tasks (Daily/Weekly/Monthly), Drag-and-Drop Kanban, Pomodoro timer, custom charts</td><td><span class="pill">Exceeded</span></td></tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 3 -->
+  <h2>3. Implemented Features</h2>
+  <h3>3.1 Core Proposal Features</h3>
+  <ul>
+    <li><strong>Task Creation &amp; Editing:</strong> Title, detailed notes, customizable category, comma-separated <code>#tags</code>, user priority slider (<code>1–5</code>), due date with quick chips (<code>Today</code>, <code>Tomorrow</code>, <code>+3 Days</code>, <code>+1 Week</code>), and estimated duration in minutes.</li>
+    <li><strong>Automatic Smart Priority Ranking:</strong> Every task receives a live numeric Smart Score and urgency tier badge, immediately sorted so the highest-impact task appears at the top.</li>
+    <li><strong>Multi-Criteria Sorting &amp; Live Filtering:</strong> Instant linear search across title, category, notes, urgency tier, and tags combined with Smart Views (<code>All</code>, <code>Active</code>, <code>Overdue</code>, <code>Due Today</code>, <code>Next 3 Days</code>, <code>High Priority</code>, <code>Completed</code>) and 6 sort modes.</li>
+    <li><strong>Statistics &amp; Visual Insights:</strong> Real-time KPI cards (Total, Pending, Overdue, Completed, Completion Rate %) plus 4 custom-drawn <code>QPainter</code> charts.</li>
+    <li><strong>Safe Local Persistence:</strong> Automatic JSON saving via Qt's <code>QSaveFile</code> (atomic write-then-rename prevents file corruption) plus manual JSON backup, JSON import, and spreadsheet-friendly CSV export.</li>
+  </ul>
+  <h3>3.2 High-Value Enhancements Added</h3>
+  <ul>
+    <li><strong>Recurring Tasks (<code>Daily</code> / <code>Weekly</code> / <code>Monthly</code>):</strong> Completing a recurring task archives the current entry and automatically spawns the next occurrence with its due date rolled forward (<code>+1d</code>, <code>+7d</code>, or <code>+1m</code>). Fully reversible in one step with Undo.</li>
+    <li><strong>Drag-and-Drop Urgency Board:</strong> 5-column Kanban view (<code>Overdue</code>, <code>Due Today</code>, <code>Next 3 Days</code>, <code>Scheduled</code>, <code>Completed</code>). Dragging a card into another column automatically updates its due date or completion status, recalculates Smart Score, and pushes an Undo snapshot.</li>
+    <li><strong>Quick-Add Bar:</strong> Keyboard-first bar right above the Priority Table—type a task, select category and priority (<code>P1–P5</code>), and press <code>Enter</code>.</li>
+    <li><strong>Undo / Redo History (<code>Ctrl+Z</code> / <code>Ctrl+Y</code>):</strong> Two LIFO <code>std::stack&lt;UndoSnapshot&gt;</code> stacks retaining up to 40 reversible states.</li>
+    <li><strong>Smart Focus Pomodoro Timer:</strong> Sidebar 25-minute timer automatically bound to the #1 highest-scoring task with Start/Pause/Reset and one-click completion.</li>
+    <li><strong>DSA Lab &amp; Live Weight Tuner (<code>F1</code>):</strong> Displays live runtime metrics (<code>std::vector</code> size/capacity, <code>std::sort</code> comparisons and µs timing, linear search scans, stack depth) and lets users adjust formula weights interactively.</li>
+  </ul>
+
+  <!-- SECTION 4 -->
+  <h2>4. Smart Priority Scoring Algorithm</h2>
+  <div class="formula-box">
+    SmartScore = (userPriority × baseMultiplier)<br/>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ urgencyBoost(daysUntilDue)<br/>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ min(daysOverdue × overduePerDayPenalty, maxOverduePenalty)<br/>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ quickWinBonus  (when enabled, estMinutes ≤ 30 &amp; daysUntilDue ≤ 3)
+  </div>
+  <p>Completed tasks always evaluate to score <code>0</code> so they sink beneath active priorities without losing historical records. Default weights (editable inside <strong>DSA Lab → Scoring Formula Weights</strong>):</p>
+  <table>
+    <thead>
+      <tr><th>Condition / Factor</th><th>Default Points</th><th>Urgency Tier</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>User Priority (<code>P1</code> to <code>P5</code>)</td><td><code>+10</code> to <code>+50</code> (<code>P × 10</code>)</td><td>Base importance</td></tr>
+      <tr><td>Overdue (<code>daysUntilDue &lt; 0</code>)</td><td><code>+40</code> base + <code>+3</code>/day late (cap <code>+30</code>)</td><td>Overdue</td></tr>
+      <tr><td>Due Today (<code>daysUntilDue == 0</code>)</td><td><code>+32</code></td><td>Due Today</td></tr>
+      <tr><td>Due within 1–3 days</td><td><code>+20</code></td><td>Due Soon (1–3d)</td></tr>
+      <tr><td>Due within 4–7 days</td><td><code>+10</code></td><td>This Week (4–7d)</td></tr>
+      <tr><td>Due within 8–14 days</td><td><code>+4</code></td><td>Scheduled</td></tr>
+      <tr><td>Due in &gt;14 days or no date</td><td><code>+0</code></td><td>Scheduled</td></tr>
+      <tr><td>Quick-Win Bonus (<code>≤ 30 min</code> &amp; due <code>≤ 3d</code>)</td><td><code>+5</code> (configurable)</td><td>Efficiency boost</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Worked Numerical Example (from Live Sample Dataset)</h3>
+  <table>
+    <thead>
+      <tr><th>Task Title</th><th>User Prio</th><th>Due Status</th><th>Calculation</th><th>Score</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Fix sorting bug in DSA Lab 7</td><td>P5</td><td>2 days overdue</td><td><code>50 + 40 + (2×3) + 0</code></td><td><strong>96</strong></td></tr>
+      <tr><td>Submit Database ER Diagram PDF</td><td>P4</td><td>1 day overdue</td><td><code>40 + 40 + (1×3) + 0</code></td><td><strong>83</strong></td></tr>
+      <tr><td>Finalize Smart Priority Qt UI Demo</td><td>P5</td><td>Due today (90m)</td><td><code>50 + 32 + 0 + 0</code></td><td><strong>82</strong></td></tr>
+      <tr><td>Email supervisor progress log</td><td>P3</td><td>Due today (15m)</td><td><code>30 + 32 + 0 + 5</code></td><td><strong>67</strong></td></tr>
+      <tr><td>Revise Graph Traversal (BFS/DFS)</td><td>P4</td><td>Tomorrow (75m)</td><td><code>40 + 20 + 0 + 0</code></td><td><strong>60</strong></td></tr>
+      <tr><td>Archive semester 2 lecture slides</td><td>P1</td><td>In 10 days (40m)</td><td><code>10 + 4 + 0 + 0</code></td><td><strong>14</strong></td></tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 5 -->
+  <h2>5. Algorithms, Data Structures &amp; Complexity Analysis</h2>
+  <table>
+    <thead>
+      <tr><th>Proposal Ref</th><th>Concept</th><th>C++ Implementation</th><th>Time Complexity</th><th>Space</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>5.1</strong></td><td>Sorting Algorithm</td><td><code>std::sort</code> (Introsort) with multi-level tie-breaker comparator</td><td><code>O(n log n)</code></td><td><code>O(log n)</code></td></tr>
+      <tr><td><strong>5.2</strong></td><td>Smart Priority</td><td><code>PriorityEngine::evaluate()</code> deterministic rule scorer</td><td><code>O(1)</code> / task</td><td><code>O(1)</code></td></tr>
+      <tr><td><strong>5.3</strong></td><td>Linear Search</td><td><code>TaskManager::matchesSearch()</code> case-insensitive scan</td><td><code>O(n · m)</code></td><td><code>O(n)</code> out</td></tr>
+      <tr><td><strong>5.4</strong></td><td>Dynamic Array</td><td><code>std::vector&lt;Task&gt;</code> contiguous heap buffer</td><td><code>O(1)</code> access / amort. push</td><td><code>O(n)</code></td></tr>
+      <tr><td><strong>Bonus</strong></td><td>Undo / Redo</td><td>Two <code>std::stack&lt;UndoSnapshot&gt;</code> LIFO stacks (cap 40)</td><td><code>O(1)</code> push/pop</td><td><code>O(k · n)</code></td></tr>
+      <tr><td><strong>Bonus</strong></td><td>Statistics</td><td>Single-pass category, tier &amp; 7-day bucket aggregator</td><td><code>O(n)</code></td><td><code>O(c)</code></td></tr>
+      <tr><td><strong>Bonus</strong></td><td>Persistence</td><td><code>QSaveFile</code> + <code>QJsonDocument</code> atomic serialization</td><td><code>O(n)</code></td><td><code>O(n)</code></td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <strong>Why these choices fit the problem:</strong> <code>std::vector</code> provides random-access iterators required by <code>std::sort</code> and optimal CPU cache locality for linear search and statistics. Linear search executes in ~<code>3 µs</code> for typical personal task lists while matching substrings across title, category, notes, urgency tier, and tags with zero indexing overhead.
+  </div>
+
+  <!-- SECTION 6 -->
+  <h2>6. System Architecture &amp; Module Design</h2>
+  <p>The codebase cleanly separates <code>sptm_core</code> (pure C++17 + Qt Core, zero GUI dependency) from the Qt Widgets presentation layer, enabling fast, headless automated unit testing via <code>ctest</code>.</p>
+
+  <svg viewBox="0 0 760 235" width="100%" style="margin:8px 0 12px 0; border:1px solid #e2e8f0; border-radius:8px; background:#f8fafc;">
+    <defs>
+      <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+        <path d="M0,0 L8,4 L0,8 Z" fill="#0f766e" />
+      </marker>
+    </defs>
+    <!-- Layer Labels -->
+    <text x="16" y="22" font-size="10" font-weight="700" fill="#64748b">PRESENTATION LAYER (Qt 6 Widgets)</text>
+    <text x="16" y="132" font-size="10" font-weight="700" fill="#64748b">CORE LOGIC LAYER (sptm_core — Static Library)</text>
+
+    <!-- UI Boxes -->
+    <rect x="20" y="34" width="135" height="58" rx="7" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+    <text x="87" y="59" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">MainWindow</text>
+    <text x="87" y="75" text-anchor="middle" font-size="8.8" fill="#475569">Shell, Quick-Add, Shortcuts</text>
+
+    <rect x="172" y="34" width="136" height="58" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+    <text x="240" y="59" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">TableModel + Delegate</text>
+    <text x="240" y="75" text-anchor="middle" font-size="8.6" fill="#475569">Pills, dots, ↻ badges</text>
+
+    <rect x="325" y="34" width="132" height="58" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+    <text x="391" y="59" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">UrgencyBoardWidgets</text>
+    <text x="391" y="75" text-anchor="middle" font-size="8.6" fill="#475569">Drag-drop Kanban</text>
+
+    <rect x="474" y="34" width="130" height="58" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+    <text x="539" y="59" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">StatsChartWidget</text>
+    <text x="539" y="75" text-anchor="middle" font-size="8.6" fill="#475569">4 QPainter Charts</text>
+
+    <rect x="620" y="34" width="120" height="58" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+    <text x="680" y="59" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Dialogs &amp; Theme</text>
+    <text x="680" y="75" text-anchor="middle" font-size="8.6" fill="#475569">DSA Lab, Focus, QSS</text>
+
+    <!-- Arrows down -->
+    <line x1="87" y1="92" x2="215" y2="145" stroke="#0f766e" stroke-width="1.4" marker-end="url(#arrow)"/>
+    <line x1="240" y1="92" x2="265" y2="145" stroke="#0f766e" stroke-width="1.4" marker-end="url(#arrow)"/>
+    <line x1="391" y1="92" x2="310" y2="145" stroke="#0f766e" stroke-width="1.4" marker-end="url(#arrow)"/>
+    <line x1="539" y1="92" x2="350" y2="145" stroke="#0f766e" stroke-width="1.4" marker-end="url(#arrow)"/>
+    <line x1="680" y1="92" x2="400" y2="145" stroke="#0f766e" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+    <!-- Core Boxes -->
+    <rect x="170" y="147" width="245" height="62" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>
+    <text x="292" y="172" text-anchor="middle" font-size="11.5" font-weight="700" fill="#134e4a">TaskManager</text>
+    <text x="292" y="188" text-anchor="middle" font-size="8.8" fill="#0f766e">std::vector · std::sort · Linear Search · 2× std::stack</text>
+    <text x="292" y="201" text-anchor="middle" font-size="8.2" fill="#134e4a">Recurrence Spawn · moveTaskToTier · Metrics</text>
+
+    <rect x="20" y="147" width="130" height="62" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+    <text x="85" y="174" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0f172a">test_core (CTest)</text>
+    <text x="85" y="191" text-anchor="middle" font-size="8.6" fill="#475569">38 Unit Assertions</text>
+
+    <rect x="438" y="147" width="142" height="62" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+    <text x="509" y="174" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0f172a">PriorityEngine</text>
+    <text x="509" y="191" text-anchor="middle" font-size="8.6" fill="#475569">Task + PriorityWeights</text>
+
+    <rect x="598" y="147" width="142" height="62" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+    <text x="669" y="174" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0f172a">JSON / CSV Storage</text>
+    <text x="669" y="191" text-anchor="middle" font-size="8.6" fill="#475569">QSaveFile · QJsonDocument</text>
+
+    <line x1="150" y1="178" x2="168" y2="178" stroke="#0f766e" stroke-width="1.4" marker-end="url(#arrow)"/>
+    <line x1="415" y1="178" x2="436" y2="178" stroke="#0f766e" stroke-width="1.4" marker-end="url(#arrow)"/>
+    <line x1="415" y1="194" x2="596" y2="194" stroke="#0f766e" stroke-width="1.2" stroke-dasharray="4 2" marker-end="url(#arrow)"/>
+  </svg>
+
+  <!-- SECTION 7: SCREENSHOTS -->
+  <h2 class="page-break">7. Graphical User Interface Showcase</h2>
+  <p>All screenshots below were captured directly from the compiled <strong>C++17 &amp; Qt 6.4.2</strong> desktop executable running on Linux (Fusion style + custom Light/Dark QSS stylesheets).</p>
+
+  <div class="shot-wrap">
+    <img src="screenshots/qt_table_light.png" alt="Priority Table Light Theme" />
+    <div class="caption">Figure 1: Priority Table (Light Theme) featuring the Quick-Add bar, custom-painted smart score pills, recurrence badges (↻ Weekly / ↻ Daily), 5-dot user priority bars, live sort timing readout, Pomodoro Focus card, and right-hand Task Inspector with exact score formula breakdown.</div>
+  </div>
+
+  <div class="shot-wrap">
+    <img src="screenshots/qt_table_dark.png" alt="Priority Table Dark Theme" />
+    <div class="caption">Figure 2: Priority Table (Dark Theme) demonstrating full QSS theme parity, high-contrast semantic urgency pills, and persisted user theme preference.</div>
+  </div>
+
+  <div class="shot-wrap">
+    <img src="screenshots/qt_board_dark.png" alt="Urgency Board Dark Theme" />
+    <div class="caption">Figure 3: 5-Column Drag-and-Drop Urgency Board (Dark Theme). Users can drag task cards directly across Overdue, Due Today, Next 3 Days, Scheduled, and Completed columns to reschedule or complete them. Recurring tasks display a ↻ marker beside their category.</div>
+  </div>
+
+  <div class="shot-wrap">
+    <img src="screenshots/qt_analytics_light.png" alt="Analytics and Insights Light Theme" />
+    <div class="caption">Figure 4: Analytics &amp; Insights View rendered using zero-dependency custom QPainter widgets: Completion Progress Donut, Workload by Category, Urgency Tier Distribution, and 7-Day Deadline Load.</div>
+  </div>
+
+  <!-- SECTION 8 -->
+  <h2 class="page-break">8. Testing, Verification &amp; Quality Assurance</h2>
+  <p>
+    Automated unit tests reside in <code>tests/test_core.cpp</code> and execute via <code>ctest</code> in <strong>0.04 seconds</strong>. The release build compiles cleanly with <code>-Wall -Wextra -Wpedantic</code> (zero warnings, zero errors).
+  </p>
+  <table>
+    <thead>
+      <tr><th style="width:28%;">Test Group</th><th style="width:56%;">Verified Behavior</th><th style="width:16%;">Result</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Priority Scoring Engine</td><td>Overdue escalation math (<code>99</code>), Due Today + Quick-Win (<code>67</code>), Approaching 1–3d (<code>60</code>), Completed (<code>0</code>), urgency override check</td><td><span class="pill">9 / 9 PASS</span></td></tr>
+      <tr><td>Storage &amp; <code>std::sort</code></td><td>Dynamic array insert, descending smart score ordering, completed tasks sink below active tasks</td><td><span class="pill">3 / 3 PASS</span></td></tr>
+      <tr><td>Linear Search</td><td>Case-insensitive substring matching in task title and inside <code>#tags</code></td><td><span class="pill">2 / 2 PASS</span></td></tr>
+      <tr><td>Undo / Redo Stacks</td><td>Revert &amp; reapply completion via two <code>std::stack</code> snapshots</td><td><span class="pill">4 / 4 PASS</span></td></tr>
+      <tr><td>Statistics Engine</td><td>Accurate total, pending, completed, and due-today counts</td><td><span class="pill">1 / 1 PASS</span></td></tr>
+      <tr><td>JSON &amp; CSV Persistence</td><td>Atomic JSON save/load round-trip retaining IDs, states, recurrence &amp; CSV export</td><td><span class="pill">9 / 9 PASS</span></td></tr>
+      <tr><td>Recurring Tasks</td><td>Weekly auto-spawn due <code>+7d</code> later, original marked done, single-step Undo removes spawned task</td><td><span class="pill">6 / 6 PASS</span></td></tr>
+      <tr><td>Kanban Drag-and-Drop</td><td><code>moveTaskToTier()</code> recalculates Overdue tier &amp; marks Complete on drop</td><td><span class="pill">4 / 4 PASS</span></td></tr>
+      <tr style="font-weight:700; background:#f0fdfa;"><td>Total Automated Suite</td><td><code>ctest --output-on-failure -V</code> (0.04s execution)</td><td><span class="pill">38 / 38 PASS</span></td></tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 9 -->
+  <h2>9. Project Phases, Build Guide &amp; Repository Structure</h2>
+  <table>
+    <thead>
+      <tr><th>Phase</th><th>Milestone</th><th>Deliverables</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Phase 1</td><td>Project Proposal</td><td>Problem statement, objectives, DSA plan, timeline</td><td><span class="pill">Done</span></td></tr>
+      <tr><td>Phase 2</td><td>Requirements &amp; Design</td><td>Architecture, data model, UI layout, Light/Dark palettes</td><td><span class="pill">Done</span></td></tr>
+      <tr><td>Phase 3</td><td>Core Logic Development</td><td><code>Task</code>, <code>PriorityEngine</code>, <code>TaskManager</code>, JSON/CSV, recurrence</td><td><span class="pill">Done</span></td></tr>
+      <tr><td>Phase 4</td><td>GUI Implementation</td><td>Qt 6 shell, custom delegates, drag-drop board, charts, dialogs</td><td><span class="pill">Done</span></td></tr>
+      <tr><td>Phase 5</td><td>Testing &amp; Refinement</td><td>38/38 unit assertions, visual screenshot QA &amp; layout polish</td><td><span class="pill">Done</span></td></tr>
+      <tr><td>Phase 6</td><td>Documentation &amp; Delivery</td><td>README, Viva Guide, Git-ready ZIP archive, Final PDF Report</td><td><span class="pill">Done</span></td></tr>
+    </tbody>
+  </table>
+
+  <h3>Quick Build &amp; Run Instructions</h3>
+  <div class="formula-box">
+    # Open CMakeLists.txt in Qt Creator, OR build via terminal:<br/>
+    cmake -S . -B build -DCMAKE_BUILD_TYPE=Release<br/>
+    cmake --build build -j4<br/>
+    ctest --test-dir build --output-on-failure<br/>
+    ./build/SmartPriorityTaskManager
+  </div>
+
+  <!-- SECTION 10 -->
+  <h2>10. Limitations, Future Work &amp; Conclusion</h2>
+  <p>
+    <strong>Current Scope &amp; Limitations:</strong> The application is intentionally engineered as a fast, single-user, offline-first desktop tool with local JSON persistence. Multi-user accounts, cloud synchronization, native OS push notifications, and mobile companion apps remain outside the current semester scope.
+  </p>
+  <p>
+    <strong>Future Roadmap:</strong> Potential future extensions include encrypted cloud sync across devices, SQLite backend support for 100,000+ archived tasks, natural-language due date parsing (e.g., <em>"next Friday 5pm"</em>), calendar month view, and system tray reminders.
+  </p>
+  <p>
+    <strong>Conclusion:</strong> The Smart Priority Task Manager successfully transforms the original Third-Semester Software Engineering proposal into a complete, polished, rigorously tested C++17 and Qt 6 desktop application. By pairing clean modular engineering and verified DSA fundamentals with intuitive features like recurring task automation, drag-and-drop scheduling, live analytics, and an interactive DSA inspector, the project stands ready for academic evaluation, GitHub publication, and portfolio presentation.
+  </p>
+
+</body>
+</html>

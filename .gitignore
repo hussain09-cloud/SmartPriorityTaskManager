@@ -1,0 +1,28 @@
+# Build artifacts
+build/
+build-*/
+cmake-build-*/
+out/
+
+# Qt Creator user settings
+*.pro.user
+*.pro.user.*
+CMakeLists.txt.user*
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Compiled outputs
+*.o
+*.obj
+*.exe
+*.app
+*.so
+*.dylib
+*.a
+
+# Runtime local data backups
+*.bak
