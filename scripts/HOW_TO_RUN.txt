@@ -1,0 +1,19 @@
+Smart Priority Task Manager (Standalone Windows x64)
+======================================================
+
+No Qt Creator, compiler, or coding tools required!
+
+Option 1 — Run Immediately
+  Double-click SmartPriorityTaskManager.exe
+
+Option 2 — Add to Windows Start Menu Search & Desktop
+  Double-click Install_Shortcuts.bat
+  Then press the Windows key and type "Smart Priority Task Manager".
+
+Optional Sample Data
+  Inside the app, click "Data" -> "Load Sample Dataset", or import sample_tasks.json.
+
+Notes
+  - If Windows SmartScreen warns about an unrecognized app (unsigned student build),
+    click "More info" -> "Run anyway".
+  - Your tasks auto-save locally to %APPDATA%\SEProject\SmartPriorityTaskManager\tasks.json.

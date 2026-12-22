@@ -11,6 +11,8 @@ A modern, cross-platform desktop task manager built with **C++17** and **Qt 6 (W
 Unlike basic to-do lists that treat every task equally, **Smart Priority Task Manager** automatically elevates tasks whose deadlines are approaching or overdue using a transparent, configurable rule-based scoring formula—helping students and professionals instantly see what to work on next.
 
 > 📄 **Documentation:** [Final Project Report (PDF)](docs/Final_Project_Report_Smart_Priority_Task_Manager.pdf) · [Architecture & Viva Guide](docs/VIVA_AND_ARCHITECTURE.md)
+>
+> 🪟 **Install on Any Windows 10/11 PC (No Qt Required):** Download **`SmartPriorityTaskManager-Windows-x64.zip`** from the [Latest Release](https://github.com/hussain09-cloud/SmartPriorityTaskManager/releases/latest), unzip it, and double-click **`SmartPriorityTaskManager.exe`** (or run **`Install_Shortcuts.bat`** to add it to your Windows Start Menu Search & Desktop!).
 
 ![Priority Table — Light Theme](docs/screenshots/qt_table_light.png)
 
